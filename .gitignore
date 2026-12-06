@@ -1,0 +1,25 @@
+# Game files, generated code and build output stay local (never committed)
+ref/
+gen/
+work/
+out/
+third_party/
+.venv/
+__pycache__/
+*.pyc
+*.apk
+*.idsig
+*.so
+*.dxvk-cache
+*.log
+*.keystore
+*.jks
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+android/app/src/main/jniLibs/
+jit/target/
+# host run artifacts (tools/hostgo.sh removes them too)
+achost_d3d9.log
+achost.dxvk-cache

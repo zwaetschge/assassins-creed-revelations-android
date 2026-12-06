@@ -1,0 +1,2 @@
+# Additional indirect-only function addresses for ACBSP.exe (none currently needed;
+# all 387,585 functions are in port/catalog/ACBSP.json.xz).

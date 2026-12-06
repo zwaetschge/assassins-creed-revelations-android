@@ -1,0 +1,34 @@
+# Changelog
+
+## 0.1.0 — 2026-12-06
+- **Initial Android arm64 Clean-Room Lazy JIT port (`v0.1.0-lazy`) of Assassin's Creed: Revelations (PC Steam, AppID 201870)**:
+  - **Binary & engine support (`ACRSP.exe`, unencrypted PE32 with `.reloc`, + `binkw32.dll` at `0x18000000`)**:
+    - Built on the clean-room Rust `iced-x86` + Cranelift ARM64 Lazy JIT engine (`acjit-v5`) with
+      persistent ASLR-safe JIT cache, Cheat Engine `.CT` table loader, and zero lifted game code or
+      copyrighted assets in the APK (`0` `sub_00` symbols).
+    - Full AArch64 cross-codegen sweep verified: **`171,754 / 171,754`** `ACRSP.exe` + `binkw32.dll`
+      entry points lowered cleanly to ARM64 (`0` errors, `79,522,320` bytes / `75.84 MiB` ARM64 code).
+    - Generated Revelations C++ EH try-block table (`runtime/src/eh_table.inc`, `config/eh_wrap.txt`,
+      `47/48` functions) and `.text`/`.rdata` bounds (`0x00401000..0x0275F000`).
+    - Bound all `322/322` `ACRSP.exe` imports and `77/77` `binkw32.dll` exports.
+  - **Offline Ubisoft Orbit & Uplay clients (`runtime/src/acr_orbit.c`, `runtime/src/acb_uplay.c`)**:
+    - Clean-room offline C++ `__thiscall` implementation of all 22 `ubiorbitapi_r2_loader.dll`
+      exports (`OrbitClient`, `SavegameInfo`, `SavegameReader`, `SavegameWriter`), persisting
+      savegames locally under `<user_dir>/Saves/<prod>/`.
+    - Fixed `upc_r1_loader.dll` `UPLAY_PRODUCT_GetProductList` (`out_list` pointer semantics) and
+      `UPLAY_GetOverlappedOperationResult` (returning `TRUE` + `UPLAY_OverlappedResult_Ok`), plus
+      added `UPLAY_GetLastError` and `UPLAY_ACH_Write`.
+  - **Win32, D3DX9, Bink & DXVK-Native runtime (`runtime/src/acb_win32.c`, `ac_d3dx9.c`, `ac_bink.c`, `gfx/dxvk9/`)**:
+    - Added `d3dx9_43.dll!D3DXCheckTextureRequirements`, `_BinkCopyToBufferRect@44`, `_BinkGoto@12`,
+      `CreateFileMappingA`, `GetDiskFreeSpaceA/W`, `FormatMessageW`, `GetTempPathW`, `UnlockFileEx`,
+      `RegQueryValueExW`, Toolhelp32 snapshot/process/module stubs, `oleaut32.dll!SysAllocString/SysFreeString`,
+      and IOCP queue handling.
+    - Retained DXVK-Native 1.9.2b `SCALED` vertex-format emulation (Adreno 7xx+ stock drivers),
+      adaptive UMA VRAM config, priority-ordered `tm_machine_lock`, and Adreno-6xx-only Turnip
+      auto-selection.
+  - **Localized Android Launcher (`ch.plum.acrrecomp`, EN / DE / FR / IT / ES)**:
+    - Full importer for PC Steam `ACRSP.exe` (SHA-256 verified), `DataPC*.forge`, `penrose/`,
+      `Videos/`, `SoundData/`, `localization.lang*`, `achievements`, `version.bin`, and
+      `DefaultBindings.map`.
+    - Syncs `ACRevelations.ini` resolution (`Native | 900p | 720p | 540p`), graphics preset
+      (`In-game | High | Medium | Low`), frame cap (`30 | 60 fps`), and Vulkan driver selection.
