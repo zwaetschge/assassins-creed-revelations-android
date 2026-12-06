@@ -20,17 +20,16 @@ oder Valve.
 
 *English version: [README.md](README.md)*
 
-## Status (v0.1.1-lazy)
+## Status (v0.1.2-lazy)
 
-- **Geräte-verifiziert auf echter Android-Hardware (2 Geräte, Clean-Room Lazy-JIT-APK `v0.1.1-lazy`):**
+- **Geräte-verifiziert auf echter Android-Hardware (2 Geräte, 100 % artefaktfrei in UI & 3D, Clean-Room Lazy-JIT-APK `v0.1.2-lazy`):**
   - **Samsung Galaxy Tab S8 Ultra (`SM-X900`, Snapdragon 8 Gen 1, Adreno 730, Android 16, `2960×1848`, Qualcomm-System-Vulkan-Treiber):**
     - **Komplett artefaktfreie Darstellung** über Launcher (`ACR RECOMP`), Bink-Intros (`30,0 fps` am 30-fps-Cap, 5 DirectSound → AAudio-Kanäle), Animus-Titelbildschirm (`PRESS ENTER`), Hauptmenü (`STORY MODE`), `ENTER NAME`-Dialog, Animus White Room und 3D-**Animus-Insel** (`DataPC_ACFE_PenroseIsland.forge`).
     - **Gemessene Performance (`1154×720`, Grafik Hoch, `TM_MAX_FPS=60`):** **`59,3–61,7 fps`** Titel/Menüs, **`46,2–49,1 fps`** Animus White Room, **`40,8–43,5 fps`** stabil auf der 3D-Animus-Insel (`Present 1,2–1,4 ms`); fest **`30,0–30,1 fps`** am Standard-30-fps-Cap.
     - **Offline-Orbit-Spielstände live verifiziert:** `SavegameWriter::Write` speichert `1.sav` (`1.285 B`) und `2.sav` (`20.796 B`) unter `<user_dir>/Saves/40/`; nach Kaltstart lädt `SavegameReader::Read` in ~14 s direkt zurück auf die Animus-Insel.
   - **Alldocube iPlay 60 mini Turbo (Snapdragon 6 Gen 1, Adreno 710, Android 14, `1920×1200`, Qualcomm-System-Vulkan-Treiber):**
-    - **Kompletter spielbarer End-to-End-Start verifiziert:** Launcher, Bink-Intros (`41,5–43,5 fps` mit AAudio), Titelbildschirm (`33,5–37,5 fps`), Hauptmenü, White Room und 3D-**Animus-Insel** (`19,0–27,6 fps` bei `720p Hoch`, **`25,7–30,9 fps`** stabil bei `720p Niedrig`), inkl. Orbit-Savegame-Reload über Kaltstart, virtuellem Stick, analoger Kamera und Pausenmenü.
+    - **100 % artefaktfreier End-to-End-Start verifiziert** (Adreno-710-`512.615.84`-GMEM-`LOAD_OP_LOAD`-Kachelbug über einen zusammenhängenden Backbuffer-Renderpass ohne unnötigen Depth-Split behoben): Launcher, Bink-Intros (`41,5–43,5 fps` mit AAudio), Titelbildschirm (`33,5–37,5 fps`), Hauptmenü, Story-Mode-Auswahl, White Room und 3D-**Animus-Insel** (`19,0–27,6 fps` bei `720p Hoch`, **`25,7–30,9 fps`** stabil bei `720p Niedrig`), inkl. Orbit-Savegame-Reload über Kaltstart, virtuellem Stick, analoger Kamera und Pausenmenü.
     - **Vulkan-Treiber auf Adreno 710:** Qualcomm-Systemtreiber (`auto`) läuft stabil; erzwungener Mesa Turnip (`AC_VK_DRIVER=turnip`) lief mit halber Framerate und hing im Intro-Video — bestätigt `auto` (Turnip nur auf Adreno 6xx, Systemtreiber auf Adreno 7xx/8xx und Mali).
-    - **Bekanntes kleines Grafikproblem (nur älterer Adreno-710-/Android-14-Treiber):** Hinter halbtransparenten Scaleform-/Animus-UI-Flächen in Titel/Menü/HUD können kleine gekachelte Streifen auftreten (3D-Gameplay und Pausenmenü sind sauber; auf **Galaxy Tab S8 Ultra / Adreno 730 / Android 16 komplett behoben/nicht vorhanden**).
 - **Host- & ARM64-Cross-Codegen-Verifikation:**
   - `ACRSP.exe` (`322/322` Importe) + `binkw32.dll` (`77/77` Exporte), **`171.754 / 171.754`** Funktionen fehlerfrei auf `aarch64-linux-android` kompiliert (**`0` Fehler**, `75,84 MiB` ARM64-Code).
   - Clean-Room-APK verifiziert: `0` geliftete Symbole (`llvm-nm`), 16-KiB-ELF-Alignment (`0x4000`), APK-v2-Signatur (`apksigner`).
@@ -41,7 +40,7 @@ oder Valve.
 
 ## Schnellstart (Lazy-JIT-APK)
 
-1. `AssassinsCreedRevelations-Android-0.1.1-lazy.apk` auf einem ARM64-Android-Gerät installieren
+1. `AssassinsCreedRevelations-Android-0.1.2-lazy.apk` auf einem ARM64-Android-Gerät installieren
    (Android 10+, Vulkan 1.1+).
 2. **AC Revelations → Spieldaten importieren** öffnen und den legal erworbenen PC-Steam-Ordner von
    *Assassin's Creed: Revelations* (oder eine ZIP-Datei davon, ca. 7,5 GB) auswählen.
@@ -62,5 +61,5 @@ oder Valve.
 ./build.sh --lazy
 ```
 
-Erzeugt `out/AssassinsCreedRevelations-Android-0.1.1-lazy.apk` und `out/SHA256SUMS.txt` komplett
+Erzeugt `out/AssassinsCreedRevelations-Android-0.1.2-lazy.apk` und `out/SHA256SUMS.txt` komplett
 ohne Spieldateien auf dem Build-Rechner.

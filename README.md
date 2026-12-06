@@ -19,17 +19,16 @@ Ubisoft or Valve.
 
 *Deutsche Version: [README.de.md](README.de.md)*
 
-## Status (v0.1.1-lazy)
+## Status (v0.1.2-lazy)
 
-- **Device-verified on real Android hardware (2 devices, clean-room Lazy JIT APK `v0.1.1-lazy`):**
+- **Device-verified on real Android hardware (2 devices, 100% artifact-free UI & 3D, clean-room Lazy JIT APK `v0.1.2-lazy`):**
   - **Samsung Galaxy Tab S8 Ultra (`SM-X900`, Snapdragon 8 Gen 1, Adreno 730, Android 16, `2960×1848`, system Qualcomm Vulkan driver):**
     - **100% artifact-free rendering** across Launcher (`ACR RECOMP`), Bink intros (`30.0 fps` at default 30-fps cap, `5` DirectSound → AAudio channels), Animus Title Screen (`PRESS ENTER`), Main Menu (`STORY MODE`), `ENTER NAME` dialog, Animus White Room, and 3D **Animus Island** (`DataPC_ACFE_PenroseIsland.forge`).
     - **Measured performance (`1154×720`, High graphics, `TM_MAX_FPS=60`):** **`59.3–61.7 fps`** Title/Menus, **`46.2–49.1 fps`** Animus White Room, **`40.8–43.5 fps`** steady-state playable 3D Animus Island (`Present 1.2–1.4 ms`), locked **`30.0–30.1 fps`** at default 30-fps cap.
     - **Offline Orbit savegame persistence verified live:** `SavegameWriter::Write` saved `1.sav` (`1,285 B`) and `2.sav` (`20,796 B`) under `<user_dir>/Saves/40/`; after cold app restart, `SavegameReader::Read` reloaded straight back onto Animus Island in ~14 s.
   - **Alldocube iPlay 60 mini Turbo (Snapdragon 6 Gen 1, Adreno 710, Android 14, `1920×1200`, system Qualcomm Vulkan driver):**
-    - **Full playable end-to-end boot verified:** Launcher, Bink intros (`41.5–43.5 fps` with AAudio), Animus Title Screen (`33.5–37.5 fps`), Main Menu, Animus White Room, and 3D **Animus Island** (`19.0–27.6 fps` at `720p High`, **`25.7–30.9 fps`** steady-state at `720p Low`), plus Orbit savegame reload across cold restarts, virtual left stick, right-screen analog camera, and Pause menu.
+    - **100% artifact-free end-to-end boot verified** (after fixing Adreno 710 `512.615.84` GMEM `LOAD_OP_LOAD` 256-px tile corruption by keeping the compatible depth-stencil attachment bound across the backbuffer composite→UI transition): Launcher, Bink intros (`41.5–43.5 fps` with AAudio), Animus Title Screen (`33.5–37.5 fps`), Main Menu, Story Mode save screen, Animus White Room, and 3D **Animus Island** (`19.0–27.6 fps` at `720p High`, **`25.7–30.9 fps`** steady-state at `720p Low`), plus Orbit savegame reload across cold restarts, virtual left stick, right-screen analog camera, and Pause menu.
     - **Vulkan driver check on Adreno 710:** system Qualcomm driver (`auto`) is smooth and stable; forcing Mesa Turnip (`AC_VK_DRIVER=turnip`) ran at half speed and hung during intro video — confirming `auto` (Turnip on Adreno 6xx only, system driver on Adreno 7xx/8xx and Mali).
-    - **Known minor visual issue (older Adreno 710 / Android 14 stock driver only):** small tiled/swizzled rectangles can appear behind semi-transparent Scaleform/Animus UI blur panels on Title/Menu/HUD notifications (3D gameplay and Pause menu are clean; **not present** on Galaxy Tab S8 Ultra / Adreno 730 / Android 16).
 - **Host & ARM64 cross-codegen verification:**
   - `ACRSP.exe` (`322/322` imports) + `binkw32.dll` (`77/77` exports), **`171,754 / 171,754`** functions lowered to `aarch64-linux-android` with **`0` errors** (`75.84 MiB` ARM64 code).
   - Clean-room APK verified: `0` lifted symbols (`llvm-nm`), 16 KiB ELF alignment (`0x4000`), APK v2 signature (`apksigner`).
@@ -40,7 +39,7 @@ Ubisoft or Valve.
 
 ## Quick Start (Lazy JIT APK — No PC Build Needed)
 
-1. Install `AssassinsCreedRevelations-Android-0.1.1-lazy.apk` on your ARM64 Android device
+1. Install `AssassinsCreedRevelations-Android-0.1.2-lazy.apk` on your ARM64 Android device
    (Android 10+, Vulkan 1.1+).
 2. Open **AC Revelations → Import Game Data** and pick your legally owned **PC Steam Assassin's
    Creed: Revelations** folder or ZIP (~7.5 GB required files).
@@ -89,5 +88,5 @@ Manager** (`.CT` / `.forge` / Nexus Mods).
 ./build.sh --lazy
 ```
 
-Produces `out/AssassinsCreedRevelations-Android-0.1.1-lazy.apk` and `out/SHA256SUMS.txt` without
+Produces `out/AssassinsCreedRevelations-Android-0.1.2-lazy.apk` and `out/SHA256SUMS.txt` without
 needing any game files on the build machine.

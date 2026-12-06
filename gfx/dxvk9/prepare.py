@@ -362,4 +362,34 @@ replace("src/d3d9/d3d9_device.cpp", '''        ctx->setInputLayout(
           bindCount, bindList.data());
         ctx->setSpecConstant(VK_PIPELINE_BIND_POINT_GRAPHICS, D3D9SpecConstantId::VertexScaledAttrs, scaledMask);
       });''')
+# On tiled mobile GPUs (notably Adreno 710 driver 512.615.84), splitting the final
+# backbuffer render pass by calling SetDepthStencilSurface(NULL) right before the
+# full-screen composite and then re-binding the depth buffer for the UI overlay
+# triggers GMEM LOAD_OP_LOAD tile corruption (256-px static/cyan blocks behind UI).
+# Keeping a compatible depth-stencil surface bound while depth/stencil writes are off
+# and depth test is disabled or ALWAYS is a D3D9 no-op that keeps composite + UI in a
+# single render pass (eliminating the glitch and saving a GMEM spill/reload per frame).
+# Disable with AC_VK_KEEP_DS=0 for diagnostics.
+replace("src/d3d9/d3d9_device.cpp", '#include "d3d9_device.h"\n', '#include "d3d9_device.h"\n#include <cstdlib>\n')
+replace("src/d3d9/d3d9_device.cpp", '''    if (m_state.depthStencil == ds)
+      return D3D_OK;''', '''    static const bool s_acKeepDs = [] {
+      const char* e = std::getenv("AC_VK_KEEP_DS");
+      return !(e && *e == '0');
+    }();
+    if (s_acKeepDs && ds == nullptr && m_state.depthStencil != nullptr
+     && m_state.renderTargets[0] != nullptr
+     && m_state.renderTargets[0]->GetCommonTexture()->Desc()->IsBackBuffer) {
+      auto rtDesc = m_state.renderTargets[0]->GetCommonTexture()->Desc();
+      auto dsDesc = m_state.depthStencil->GetCommonTexture()->Desc();
+      bool depthNoop = !m_state.renderStates[D3DRS_ZENABLE]
+                    || (m_state.renderStates[D3DRS_ZFUNC] == D3DCMP_ALWAYS
+                     && !m_state.renderStates[D3DRS_ZWRITEENABLE]);
+      if (depthNoop && !m_state.renderStates[D3DRS_STENCILENABLE]
+       && dsDesc->Width >= rtDesc->Width && dsDesc->Height >= rtDesc->Height
+       && dsDesc->MultiSample == rtDesc->MultiSample)
+        return D3D_OK;
+    }
+
+    if (m_state.depthStencil == ds)
+      return D3D_OK;''')
 (args.output / "ANDROID_PREPARE_SHA256").write_text(hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest() + "\n", encoding="ascii")

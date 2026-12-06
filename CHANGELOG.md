@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-12-06
+- **Fixed 256-px UI/HUD tile corruption on Qualcomm Adreno 710 (`driver 512.615.84`, iPlay 60 mini Turbo):**
+  - Root cause: Revelations unbound the depth-stencil surface (`SetDepthStencilSurface(NULL)`) right before compositing the scene onto the backbuffer and immediately re-bound it for the UI overlay pass, splitting the final backbuffer into two Vulkan render passes; on Adreno 710 (`512.615.84`), the second pass's GMEM `LOAD_OP_LOAD` corrupted the `256×144` tiles touched by UI geometry (cursor, `PRESS ENTER`, Story Mode menus, HUD banners).
+  - Fix (`gfx/dxvk9/prepare.py`, `D3D9DeviceEx::SetDepthStencilSurface`): keep a compatible depth-stencil surface bound on the swapchain backbuffer when `SetDepthStencilSurface(NULL)` is called while depth/stencil writes are off and depth test is disabled or `D3DCMP_ALWAYS` (provable D3D9 no-op, default ON; disable via `AC_VK_KEEP_DS=0`). Eliminates 100% of the tile glitches and avoids a redundant GMEM spill/reload every frame.
+  - Verified live on iPlay 60 mini Turbo across Title Screen, Main Menu, Story Mode save screen, and 3D Animus Island (100% artifact-free).
+
 ## 0.1.1 — 2026-12-06
 - **Real-hardware Android verification on 2 devices (clean-room Lazy JIT APK `v0.1.1-lazy`):**
   - **Samsung Galaxy Tab S8 Ultra (`SM-X900`, Snapdragon 8 Gen 1, Adreno 730, Android 16, system Qualcomm Vulkan driver):**
