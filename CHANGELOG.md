@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 — 2026-12-06
+- **Fixed broken controls on launch (`runtime/src/dinput8.c`, `k32_file.c`, `input.c`):**
+  - Root cause: `dinput8.c` enumerated a synthetic DirectInput gamepad (`"Controller (XBOX 360 For Windows)"`, VID `045E` / PID `028E`), which has no matching profile in Revelations' `DefaultBindings.map` — causing `ACRSP.exe` to auto-select it with empty button bindings and ignore Keyboard+Mouse (blocking left-stick walking, right-screen camera drag, and all action buttons).
+  - Fix: disable DirectInput gamepad enumeration and the `[Input] SelectedInput` override by default (`AC_DINPUT_GAMEPAD=1` re-enables for diagnostics) so Revelations cleanly uses `[KeyboardMouse2]` (`Keyboard and Mouse`), driven by `pad_keys_bridge` + `nativeMouseRel` for both touch controls and physical gamepads. Also fixed `PK_MOVIE` (`StickLeft`) from `'9'` to `'V'` (`DIK_V`, matching Revelations' `DefaultBindings.map` `StickLeft=47`).
+  - Verified live on iPlay 60 mini Turbo: left-stick walking, High-Profile (`PROFILE`) sprinting across Animus Island, smooth right-screen analog camera rotation, and Pause/Confirm buttons all work out of the box.
+
 ## 0.1.2 — 2026-12-06
 - **Fixed 256-px UI/HUD tile corruption on Qualcomm Adreno 710 (`driver 512.615.84`, iPlay 60 mini Turbo):**
   - Root cause: Revelations unbound the depth-stencil surface (`SetDepthStencilSurface(NULL)`) right before compositing the scene onto the backbuffer and immediately re-bound it for the UI overlay pass, splitting the final backbuffer into two Vulkan render passes; on Adreno 710 (`512.615.84`), the second pass's GMEM `LOAD_OP_LOAD` corrupted the `256×144` tiles touched by UI geometry (cursor, `PRESS ENTER`, Story Mode menus, HUD banners).

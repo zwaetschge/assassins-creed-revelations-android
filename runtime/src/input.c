@@ -82,7 +82,7 @@ static const int pk_vk[PK_N] = {
     0x1B, 0x09, 0x43, 0x46,             /* ESC pause, TAB map, C center camera, F lock target */
     0x20, 0x45, 0x10, 0x51,             /* SPACE feet, E head, SHIFT gentle/empty hand, Q weapon wheel */
     0x32, 0x33, 0x34, 0x31,             /* 2 3 4 1: weapon bar (PadUp/Right/Down/Left) */
-    0x39                                /* 9: StickLeft (movie/first-person) */
+    0x56                                /* V: StickLeft (DefaultBindings.map StickLeft=47 DIK_V) */
 };
 static int s_pk_on = -1;
 static uint32_t s_pk_want;                      /* keys currently held by the bridge */

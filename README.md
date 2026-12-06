@@ -19,9 +19,9 @@ Ubisoft or Valve.
 
 *Deutsche Version: [README.de.md](README.de.md)*
 
-## Status (v0.1.2-lazy)
+## Status (v0.1.3-lazy)
 
-- **Device-verified on real Android hardware (2 devices, 100% artifact-free UI & 3D, clean-room Lazy JIT APK `v0.1.2-lazy`):**
+- **Device-verified on real Android hardware (2 devices, 100% artifact-free UI & 3D, controls verified live, clean-room Lazy JIT APK `v0.1.3-lazy`):**
   - **Samsung Galaxy Tab S8 Ultra (`SM-X900`, Snapdragon 8 Gen 1, Adreno 730, Android 16, `2960×1848`, system Qualcomm Vulkan driver):**
     - **100% artifact-free rendering** across Launcher (`ACR RECOMP`), Bink intros (`30.0 fps` at default 30-fps cap, `5` DirectSound → AAudio channels), Animus Title Screen (`PRESS ENTER`), Main Menu (`STORY MODE`), `ENTER NAME` dialog, Animus White Room, and 3D **Animus Island** (`DataPC_ACFE_PenroseIsland.forge`).
     - **Measured performance (`1154×720`, High graphics, `TM_MAX_FPS=60`):** **`59.3–61.7 fps`** Title/Menus, **`46.2–49.1 fps`** Animus White Room, **`40.8–43.5 fps`** steady-state playable 3D Animus Island (`Present 1.2–1.4 ms`), locked **`30.0–30.1 fps`** at default 30-fps cap.
@@ -39,7 +39,7 @@ Ubisoft or Valve.
 
 ## Quick Start (Lazy JIT APK — No PC Build Needed)
 
-1. Install `AssassinsCreedRevelations-Android-0.1.2-lazy.apk` on your ARM64 Android device
+1. Install `AssassinsCreedRevelations-Android-0.1.3-lazy.apk` on your ARM64 Android device
    (Android 10+, Vulkan 1.1+).
 2. Open **AC Revelations → Import Game Data** and pick your legally owned **PC Steam Assassin's
    Creed: Revelations** folder or ZIP (~7.5 GB required files).
@@ -88,5 +88,5 @@ Manager** (`.CT` / `.forge` / Nexus Mods).
 ./build.sh --lazy
 ```
 
-Produces `out/AssassinsCreedRevelations-Android-0.1.2-lazy.apk` and `out/SHA256SUMS.txt` without
+Produces `out/AssassinsCreedRevelations-Android-0.1.3-lazy.apk` and `out/SHA256SUMS.txt` without
 needing any game files on the build machine.

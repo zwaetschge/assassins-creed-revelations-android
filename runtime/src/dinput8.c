@@ -343,8 +343,16 @@ static int g_di_wide;
 static void di_EnumDevices(void) {
     uint32_t type = ARG(1), cb = ARG(2), ref = ARG(3);
     uint8_t st[16];
-    int want = type == 0 || type == 4 || (type & 0xFF) == 0x14 || (type & 0xFF) == 0x15;   /* ALL, GAMECTRL, JOYSTICK, GAMEPAD */
-    int have = tm_input_pad_get_slot(0, st);
+    /* Revelations' DefaultBindings.map does not have a matching profile for VID 045E/PID 028E
+     * ("Controller (XBOX 360 For Windows)"), so exposing a DirectInput gamepad causes ACRSP.exe
+     * to select it with empty button bindings and ignore Keyboard+Mouse (and touch camera drag).
+     * Keep the pad hidden from DirectInput EnumDevices by default so the game uses Keyboard+Mouse
+     * ([KeyboardMouse2]), which pad_keys_bridge + nativeMouseRel drive for both touch & gamepads.
+     * Set AC_DINPUT_GAMEPAD=1 to re-enable DirectInput gamepad enumeration. */
+    const char *di_pad = getenv("AC_DINPUT_GAMEPAD");
+    int allow_pad = di_pad && *di_pad == '1';
+    int want = allow_pad && (type == 0 || type == 4 || (type & 0xFF) == 0x14 || (type & 0xFF) == 0x15);
+    int have = want ? tm_input_pad_get_slot(0, st) : 0;
     TM_INFO("DirectInput8 EnumDevices(type %X, flags %X): gamepad %s", type, ARG(4), want && have ? "reported" : "not reported");
     if (want && have && cb) {
         uint32_t p = tm_galloc(1100);

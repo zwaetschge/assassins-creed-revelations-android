@@ -678,13 +678,10 @@ static void shim_GetPrivateProfileStringA(void) {
         }
     }
     if (fp) fclose(fp);
-    /* Input device of a profile that has not chosen one (and of Default.map, used before a
-     * profile is loaded): the game controller when one is there (handhelds, the touch pad), so
-     * the game is played with it from the start. A choice made in the game's control options
-     * is written to the profile and wins. AC_INPUT=keyboard keeps the game's own default. */
+    /* Keep Revelations on its default KeyboardMouse2 scheme unless AC_DINPUT_GAMEPAD=1. */
     if (!val && sec && key && !strcasecmp(sec, "Input") && !strcasecmp(key, "SelectedInput")) {
-        uint8_t st[16]; const char *pref = getenv("AC_INPUT");
-        if (!(pref && !strcasecmp(pref, "keyboard")) && tm_input_pad_get_slot(0, st)) {
+        uint8_t st[16]; const char *di_pad = getenv("AC_DINPUT_GAMEPAD");
+        if (di_pad && *di_pad == '1' && tm_input_pad_get_slot(0, st)) {
             snprintf(found, sizeof found, "Controller (XBOX 360 For Windows)"); val = found;
         }
     }
