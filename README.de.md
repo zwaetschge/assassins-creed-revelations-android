@@ -40,8 +40,9 @@ oder Valve.
 
 ## Schnellstart (Lazy-JIT-APK)
 
-1. `AssassinsCreedRevelations-Android-0.1.3-lazy.apk` auf einem ARM64-Android-Gerät installieren
-   (Android 10+, Vulkan 1.1+).
+1. `AssassinsCreedRevelations-Android-0.1.3-lazy.apk` aus den
+   [GitHub Releases](https://github.com/zwaetschge/assassins-creed-revelations-android/releases/latest)
+   herunterladen und auf einem ARM64-Android-Gerät installieren (Android 10+, Vulkan 1.1+).
 2. **AC Revelations → Spieldaten importieren** öffnen und den legal erworbenen PC-Steam-Ordner von
    *Assassin's Creed: Revelations* (oder eine ZIP-Datei davon, ca. 7,5 GB) auswählen.
 3. Empfohlen: unter **Einstellungen → Auflösung** **`720p (Ausgewogen)`** wählen.

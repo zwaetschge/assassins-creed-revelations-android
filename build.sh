@@ -8,12 +8,12 @@ set -e
 cd "$(dirname "$0")"
 ARG1=${1:?usage: ./build.sh --lazy | <game folder or ZIP>}
 # The Android SDK/NDK tools only exist for x86-64 Linux; on ARM hosts (Apple Silicon) Docker emulates it.
-docker build --platform linux/amd64 -t acb-build build
+docker build --platform linux/amd64 -t acr-build build
 mkdir -p work/home
 if [ "$ARG1" = "--lazy" ]; then
   docker run --rm --platform linux/amd64 -u "$(id -u):$(id -g)" -e HOME=/w/work/home \
     ${JOBS:+-e JOBS=$JOBS} \
-    -v "$PWD:/w" acb-build sh /w/tools/build_lazy_all.sh
+    -v "$PWD:/w" acr-build sh /w/tools/build_lazy_all.sh
   exit 0
 fi
 GAME=$ARG1
@@ -22,4 +22,4 @@ GAME_ABS=$(cd "$(dirname "$GAME")" && pwd)/$(basename "$GAME")
 docker run --rm --platform linux/amd64 -u "$(id -u):$(id -g)" -e HOME=/w/work/home \
   ${JOBS:+-e JOBS=$JOBS} ${LIFT_JOBS:+-e LIFT_JOBS=$LIFT_JOBS} \
   ${GUEST_OPT:+-e GUEST_OPT=$GUEST_OPT} ${GUEST_HOT_OPT:+-e GUEST_HOT_OPT=$GUEST_HOT_OPT} \
-  -v "$PWD:/w" -v "$GAME_ABS:/game:ro" acb-build sh /w/tools/build_all.sh /game
+  -v "$PWD:/w" -v "$GAME_ABS:/game:ro" acr-build sh /w/tools/build_all.sh /game

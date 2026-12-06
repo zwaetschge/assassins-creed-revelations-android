@@ -1,9 +1,9 @@
 # Clean-room Lazy JIT ARM64 Android APK builder (ZERO copyrighted game files, ZERO secrets).
 #
 # Builds the clean-room Lazy JIT APK (`AssassinsCreedRevelations-Android-<ver>-lazy.apk`) containing ONLY
-# open-source engine code (Rust iced-x86 + Cranelift ARM64 JIT `acjit-v4`, transparent SteamStub 3.1 loader,
-# offline Uplay PC `upc_r1_loader.dll` shim, custom Win32/DirectSound/XInput runtime, DXVK-Native
-# D3D9->Vulkan with SCALED vertex emulation, and localized Android Launcher UI). Users supply their own
+# open-source engine code (Rust iced-x86 + Cranelift ARM64 JIT `acjit-v5`, transparent SteamStub 3.1 loader,
+# offline Uplay/Orbit (`upc_r1_loader.dll` + `ubiorbitapi_r2_loader.dll`) shims, custom Win32/DirectSound/XInput runtime,
+# DXVK-Native D3D9->Vulkan with SCALED vertex emulation & Adreno 710 tile fix, and localized Android Launcher UI). Users supply their own
 # legally owned PC Steam Assassin's Creed: Revelations folder or ZIP on device at runtime.
 name: Build Lazy JIT APK (Clean-Room)
 
@@ -19,9 +19,10 @@ on:
         required: false
         default: false
       release_tag:
-        description: 'Release tag name when publish_release=true (e.g. v0.1.12-lazy)'
+        description: 'Release tag name when publish_release=true (e.g. v0.1.3-lazy)'
+        type: string
         required: false
-        default: 'v0.1.12-lazy'
+        default: 'v0.1.3-lazy'
 
 permissions:
   contents: write
@@ -66,10 +67,10 @@ jobs:
           if [[ "${{ github.ref }}" == refs/tags/* ]]; then
             TAG="${{ github.ref_name }}"
           else
-            TAG="${{ github.event.inputs.release_tag || 'v0.1.12-lazy' }}"
+            TAG="${{ github.event.inputs.release_tag || 'v0.1.3-lazy' }}"
           fi
           APK=$(ls out/AssassinsCreedRevelations-Android-*-lazy.apk | head -n 1)
-          NOTES="Clean-room **Lazy JIT Edition** (~12 MB, zero copyrighted game files, no PC build required). Install on ARM64 Android, import your legally owned **PC Steam Assassin's Creed: Revelations** folder or ZIP in the launcher, and play — SteamStub 3.1 decrypts transparently in memory and x86 code from \`ACRSP.exe\` and \`binkw32.dll\` compiles on-device via Cranelift ARM64 JIT (\`acjit-v4\`) into a persistent cache."
+          NOTES="Clean-room **Lazy JIT Edition** (~8.1 MB, zero copyrighted game files, no PC build required). Install on ARM64 Android, import your legally owned **PC Steam Assassin's Creed: Revelations** folder or ZIP in the launcher, and play — x86 code from \`ACRSP.exe\` and \`binkw32.dll\` compiles on-device via Cranelift ARM64 JIT (\`acjit-v5\`) into a persistent cache."
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$APK" out/SHA256SUMS.txt --clobber
           else

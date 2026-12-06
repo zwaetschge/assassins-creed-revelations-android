@@ -39,8 +39,9 @@ Ubisoft or Valve.
 
 ## Quick Start (Lazy JIT APK — No PC Build Needed)
 
-1. Install `AssassinsCreedRevelations-Android-0.1.3-lazy.apk` on your ARM64 Android device
-   (Android 10+, Vulkan 1.1+).
+1. Download and install `AssassinsCreedRevelations-Android-0.1.3-lazy.apk` from
+   [GitHub Releases](https://github.com/zwaetschge/assassins-creed-revelations-android/releases/latest)
+   on your ARM64 Android device (Android 10+, Vulkan 1.1+).
 2. Open **AC Revelations → Import Game Data** and pick your legally owned **PC Steam Assassin's
    Creed: Revelations** folder or ZIP (~7.5 GB required files).
 3. Recommended: in **Settings → Resolution**, select **`720p (Balanced)`** for smooth performance on
