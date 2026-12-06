@@ -146,7 +146,7 @@ final class AcbNexusModsDialog {
         hdr.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView title = new TextView(activity);
-        title.setText("\u2605 NEXUS MODS \u00B7 ACB");
+        title.setText("\u2605 NEXUS MODS \u00B7 ACR");
         title.setTextColor(COL_GOLD);
         title.setTypeface(Typeface.DEFAULT_BOLD, Typeface.BOLD_ITALIC);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
@@ -305,8 +305,8 @@ final class AcbNexusModsDialog {
         for (int i = 0; i < 4; i++) styleBtn(feedBtns[i], i == feedIdx);
         if (feedIdx == 0) {
             discoverStatus.setText(tr(
-                    "Empfohlene ACB-Mods — tippe auf einen Mod f\u00FCr Direkt-Download (Premium) oder In-App-Browser-Download (Free).",
-                    "Curated ACB essentials — tap any mod for Direct Download (Premium) or In-App Browser Download (Free)."));
+                    "Empfohlene ACR-Mods — tippe auf einen Mod f\u00FCr Direkt-Download (Premium) oder In-App-Browser-Download (Free).",
+                    "Curated ACR essentials — tap any mod for Direct Download (Premium) or In-App Browser Download (Free)."));
             renderModCards(AcbNexusModsClient.curatedEssentials(de));
             return;
         }

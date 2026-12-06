@@ -19,28 +19,31 @@ Ubisoft or Valve.
 
 *Deutsche Version: [README.de.md](README.de.md)*
 
-## Status (v0.1.0-lazy)
+## Status (v0.1.1-lazy)
 
-- **Host-verified (Linux x86-64 Lazy JIT + DXVK-Native + Vulkan/lavapipe):**
-  - Cleanly loads `ACRSP.exe` (unencrypted PE32, `322/322` imports bound, `0` missing) and
-    `binkw32.dll` (`77/77` exports bound, `0` missing).
-  - Offline `OrbitClient` (`StartLauncher`, `GetLoginDetails`, `GetSavegameList`) + `UPLAY`
-    (`UPLAY_Start`, `UPLAY_PRODUCT_GetProductList`, `UPLAY_GetOverlappedOperationResult`) verified.
-  - Direct3D 9 device creation (`1280×720`), DirectSound 8 48 kHz mixing, `binkw32.dll` intro videos
-    (`ubi_logo.bik`, `warning_disclaimer.bik`, `enddemo.bik` at up to `43.1 fps` on software
-    lavapipe), and transition into `DataPC_TitleScreen.forge` / `DataPC_WhiteRoom.forge` verified.
-- **ARM64 cross-codegen verification:** **`171,754 / 171,754`** functions (`ACRSP.exe` +
-  `binkw32.dll`) lowered to `aarch64-linux-android` with **`0` errors** (`75.84 MiB` ARM64 code).
-- **Android APK (`v0.1.0-lazy`):** Built, `0` lifted symbols verified (`llvm-nm`), 16 KiB ELF
-  alignment verified (`0x4000`), APK v2 signature verified (`apksigner`). **Device testing on
-  physical Android hardware is pending.**
+- **Device-verified on real Android hardware — Alldocube iPlay 60 mini Turbo (Snapdragon 6 Gen 1, Adreno 710, Android 14, system Qualcomm Vulkan driver):**
+  - **Full playable end-to-end boot verified:** localized launcher (`ACR RECOMP`), Bink intros (`ubi_logo.bik`, `warning_disclaimer.bik`, `enddemo.bik`, `Previously_On.bik` at **`41.5–43.5 fps`** with DirectSound 8 → AAudio playback), Animus Title Screen (`PRESS ENTER` at **`33.5–37.5 fps`**), Main Menu (`STORY MODE`), Animus White Room (`DataPC_WhiteRoom.forge`), and real-time 3D **Animus Island** (`DataPC_ACFE_PenroseIsland.forge`) with Desmond Miles, shadows, water reflections, and fog.
+  - **Measured performance on iPlay 60 mini Turbo (`1152×720`, Adreno 710 system Vulkan driver):**
+    - `720p High`: **`19.0–27.6 fps`** on Animus Island (up to `31.0 fps` on load), **`33.5–37.5 fps`** Title/Menus, **`41.5–43.5 fps`** Bink cutscenes.
+    - `720p Low`: **`25.7–30.9 fps`** steady-state on Animus Island, **`35.5–37.1 fps`** Title Screen.
+  - **Offline Orbit savegame persistence verified live:** `SavegameWriter::Write` saved `1.sav` (`1,285 B`) and `2.sav` (`20,789 B`) under `<user_dir>/Saves/40/`; after cold app restart, `SavegameReader::Read` reloaded `Desmond · ANIMUS ISLAND` cleanly.
+  - **Touch controls & Pause menu verified live:** virtual left stick (`W/A/S/D`), right-screen analog camera drag (`nativeMouseRel`), `CONFIRM` (`ENTER`), and `PAUSE` (`ESC`, full pause menu blur).
+  - **Vulkan driver check on Adreno 710:** system Qualcomm driver (`auto`) is smooth and stable; forcing Mesa Turnip (`AC_VK_DRIVER=turnip`) ran at half speed and hung during intro video — confirming `auto` (Turnip on Adreno 6xx only, system driver on Adreno 7xx/8xx and Mali).
+  - **Known minor visual issue (Adreno 710 stock driver):** small tiled/swizzled rectangles can appear behind semi-transparent Scaleform/Animus UI blur panels on Title/Menu/HUD notifications; 3D gameplay and the Pause menu render cleanly.
+- **Host & ARM64 cross-codegen verification:**
+  - `ACRSP.exe` (`322/322` imports) + `binkw32.dll` (`77/77` exports), **`171,754 / 171,754`** functions lowered to `aarch64-linux-android` with **`0` errors** (`75.84 MiB` ARM64 code).
+  - Clean-room APK verified: `0` lifted symbols (`llvm-nm`), 16 KiB ELF alignment (`0x4000`), APK v2 signature (`apksigner`).
+
+| Launcher (`iPlay 60 mini Turbo`) | Animus Island 3D (`720p High`) | Animus Island 3D (`720p Low`) | Pause Menu |
+| --- | --- | --- | --- |
+| ![Launcher](docs/images/launcher-iplay60.jpg) | ![Animus Island 720p High](docs/images/animus-island-iplay60.jpg) | ![Animus Island 720p Low](docs/images/animus-island-low-iplay60.jpg) | ![Pause Menu](docs/images/pause-menu-iplay60.jpg) |
 
 ## Quick Start (Lazy JIT APK — No PC Build Needed)
 
-1. Install `AssassinsCreedRevelations-Android-0.1.0-lazy.apk` on your ARM64 Android device
+1. Install `AssassinsCreedRevelations-Android-0.1.1-lazy.apk` on your ARM64 Android device
    (Android 10+, Vulkan 1.1+).
 2. Open **AC Revelations → Import Game Data** and pick your legally owned **PC Steam Assassin's
-   Creed: Revelations** folder or ZIP (~3.8 GB required files).
+   Creed: Revelations** folder or ZIP (~7.5 GB required files).
 3. Recommended: in **Settings → Resolution**, select **`720p (Balanced)`** for smooth performance on
    High graphics.
 4. Tap **PLAY** (Boot #1 compiles encountered functions on-device into a persistent JIT cache; Boot
@@ -86,5 +89,5 @@ Manager** (`.CT` / `.forge` / Nexus Mods).
 ./build.sh --lazy
 ```
 
-Produces `out/AssassinsCreedRevelations-Android-0.1.0-lazy.apk` and `out/SHA256SUMS.txt` without
+Produces `out/AssassinsCreedRevelations-Android-0.1.1-lazy.apk` and `out/SHA256SUMS.txt` without
 needing any game files on the build machine.

@@ -141,7 +141,7 @@ final class AcbModManagerDialog {
         header.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView title = new TextView(activity);
-        title.setText("ACB RECOMP  \u00B7  " + tr("MOD MANAGER", "MOD MANAGER"));
+        title.setText("ACR RECOMP  \u00B7  " + tr("MOD MANAGER", "MOD MANAGER"));
         title.setTextColor(COL_GOLD);
         title.setTypeface(Typeface.DEFAULT_BOLD, Typeface.BOLD_ITALIC);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f);
@@ -643,11 +643,11 @@ final class AcbModManagerDialog {
                 hdr.setPadding(dp(4), dp(6), dp(4), dp(4));
                 listContainer.addView(hdr);
 
-                if (ctRel.toLowerCase(Locale.ROOT).contains("definitive_ac2")) {
+                if (ctRel.toLowerCase(Locale.ROOT).contains("parkour")) {
                     TextView tip = new TextView(activity);
                     tip.setText(tr(
-                            "Controller-Steuerung (Definitive ACB Parkour): RS = Parkour Mode halten/toggeln, X = Vault, LB = Parkour Down, LT/RT = High Profile & Sprung-Modifikatoren. EaglePatch-Bridge & XInput-Sync laufen automatisch im Lazy JIT.",
-                            "Controller Binds (Definitive ACB Parkour): RS = Parkour Mode, X = Vault, LB = Parkour Down, LT/RT = High Profile & jump modifiers. Built-in EaglePatch bridge & live XInput sync activate automatically in Lazy JIT."));
+                            "Controller-Steuerung (Parkour .CT): RS = Parkour Mode halten/toggeln, X = Vault, LB = Parkour Down, LT/RT = High Profile & Sprung-Modifikatoren. Live-XInput-Sync l\u00E4uft automatisch im Lazy JIT.",
+                            "Controller Binds (Parkour .CT): RS = Parkour Mode, X = Vault, LB = Parkour Down, LT/RT = High Profile & jump modifiers. Live XInput sync activates automatically in Lazy JIT."));
                     tip.setTextColor(COL_OK);
                     tip.setBackground(boxBg(COL_BG_OK, COL_OK, 6, 1));
                     tip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.6f);

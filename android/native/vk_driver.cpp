@@ -28,7 +28,7 @@ extern "C" const char* acGetVulkanDriverSummary(void) { return g_vk_summary; }
 
 static void setSummary(const char* fmt, const char* a, const char* b = "") {
     std::snprintf(g_vk_summary, sizeof(g_vk_summary), fmt, a ? a : "", b ? b : "");
-    __android_log_print(ANDROID_LOG_INFO, "ACBRecomp", "%s", g_vk_summary);
+    __android_log_print(ANDROID_LOG_INFO, "ACRRecomp", "%s", g_vk_summary);
 }
 
 #ifdef AC_ADRENOTOOLS
@@ -175,7 +175,7 @@ extern "C" void acLoadCustomVulkanDriver(const char* tempDir) {
                 setenv("AC_VSYNC", "1", 0);
                 return;
             }
-            __android_log_print(ANDROID_LOG_INFO, "ACBRecomp",
+            __android_log_print(ANDROID_LOG_INFO, "ACRRecomp",
                 "Vulkan driver: auto-selecting bundled Mesa Turnip for '%s'", detectedGpu.c_str());
             drvDir = hooks;
             drvLib = "libvulkan_turnip.so";

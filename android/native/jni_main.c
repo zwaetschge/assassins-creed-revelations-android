@@ -30,7 +30,7 @@ static FILE *g_logfile;
 
 static void log_sink(int level, const char *line) {
     int prio = level == TM_LOG_ERR ? ANDROID_LOG_ERROR : level == TM_LOG_WARN ? ANDROID_LOG_WARN : ANDROID_LOG_INFO;
-    __android_log_print(prio, "ACBRecomp", "[%u] %s", tm_thread_id(), line);
+    __android_log_print(prio, "ACRRecomp", "[%u] %s", tm_thread_id(), line);
     pthread_mutex_lock(&g_mu);
     snprintf(g_tail[g_tail_n % TAIL_LINES], 256, "%s", line);
     g_tail_n++;
@@ -322,7 +322,7 @@ JNIEXPORT void JNICALL Java_ch_plum_acrrecomp_MainActivity_nativeSetSurface(JNIE
         int rh = g_render_h > 0 ? g_render_h : hh;
         tm_user32_set_screen(rw, rh);
         tm_user32_set_fill(1);          /* the game window is the whole surface */
-        __android_log_print(ANDROID_LOG_INFO, "ACBRecomp", "surface %dx%d (render %dx%d)", ww, hh, rw, rh);
+        __android_log_print(ANDROID_LOG_INFO, "ACRRecomp", "surface %dx%d (render %dx%d)", ww, hh, rw, rh);
         /* Ask for a steady 60 Hz (TM_REFRESH_HZ to change, 0 = leave it to the system):
          * in motion the game renders 60-75 frames per second on this class of device,
          * which a 120 Hz mode would show with uneven pacing. API 30+, looked up at run time. */
@@ -401,7 +401,7 @@ void tm_wsi_pause(int paused, int wait_ms);
 void tm_audio_pause(int paused);
 JNIEXPORT void JNICALL Java_ch_plum_acrrecomp_MainActivity_nativePause(JNIEnv *env, jclass c, jboolean paused) {
     (void)env; (void)c;
-    __android_log_print(ANDROID_LOG_INFO, "ACBRecomp", "%s", paused ? "pause" : "resume");
+    __android_log_print(ANDROID_LOG_INFO, "ACRRecomp", "%s", paused ? "pause" : "resume");
     tm_wsi_pause(paused ? 1 : 0, 500);
     tm_audio_pause(paused ? 1 : 0);
 }
@@ -410,7 +410,7 @@ JNIEXPORT void JNICALL Java_ch_plum_acrrecomp_MainActivity_nativeSetEnv(JNIEnv *
     (void)c;
     const char *ks = (*env)->GetStringUTFChars(env, k, NULL), *vs = (*env)->GetStringUTFChars(env, v, NULL);
     setenv(ks, vs, 1);
-    __android_log_print(ANDROID_LOG_INFO, "ACBRecomp", "env %s=%s", ks, vs);
+    __android_log_print(ANDROID_LOG_INFO, "ACRRecomp", "env %s=%s", ks, vs);
     (*env)->ReleaseStringUTFChars(env, k, ks); (*env)->ReleaseStringUTFChars(env, v, vs);
 }
 

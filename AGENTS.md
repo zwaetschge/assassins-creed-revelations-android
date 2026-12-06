@@ -45,6 +45,11 @@ No Wine, no Box64, no emulator.
 - Full AArch64 cross-codegen sweep:
   `AC_SWEEP_EXE=/game/ACRSP.exe AC_SWEEP_BINK=/game/binkw32.dll AC_SWEEP_VAS=/w/work/lazy_sweep_vas.txt cargo test --release --lib sweep_aarch64_from_env -- --ignored --nocapture`
 
-## Vulkan Driver Policy
+## Vulkan Driver Policy & Hardware Verification
 - Bundled Mesa Turnip is auto-selected **only on Adreno 6xx**; Adreno 7xx/8xx and Mali use the
   system Vulkan driver (`AC_VK_DRIVER=system|turnip|auto`).
+- **Device-verified baseline (`v0.1.1-lazy`)**: Alldocube iPlay 60 mini Turbo (Snapdragon 6 Gen 1,
+  Adreno 710, Android 14, system Qualcomm Vulkan driver) — playable 3D Animus Island (`19.0–27.6 fps`
+  at `720p High`, `25.7–30.9 fps` steady-state at `720p Low`), Bink intros (`41.5–43.5 fps` + AAudio),
+  offline Orbit save/reload across cold restarts, touch controls & Pause menu verified. Forcing
+  Turnip on Adreno 710 runs at half speed and hangs during intro playback.

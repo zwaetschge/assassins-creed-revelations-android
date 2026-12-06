@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1 — 2026-12-06
+- **First real-hardware Android verification on Alldocube iPlay 60 mini Turbo (Snapdragon 6 Gen 1, Adreno 710, Android 14, system Qualcomm Vulkan driver):**
+  - Verified full playable end-to-end flow: localized launcher → Bink intros (`41.5–43.5 fps`, DirectSound 8 → AAudio) → Animus Title Screen (`33.5–37.5 fps`) → Main Menu → Animus White Room → playable 3D **Animus Island** (`19.0–27.6 fps` at `720p High`, `25.7–30.9 fps` steady-state at `720p Low`).
+  - Verified clean-room offline Orbit savegame persistence across cold restarts (`1.sav` / `2.sav` under `user/Saves/40/`), virtual left stick + analog right-screen camera + Pause menu.
+  - Confirmed Adreno 7xx Vulkan driver policy: system Qualcomm driver (`auto`) is smooth and stable; forced Turnip ran at half speed and hung during intro playback.
+- **Launcher & diagnostics polish:**
+  - Fixed remaining `"ACB"` branding strings in `Launcher.java` (`ACR RECOMP` header), `AcbModManagerDialog.java`, and `AcbNexusModsDialog.java`, and switched native Android logcat tag from `ACBRecomp` to `ACRRecomp` (`jni_main.c`, `vk_driver.cpp`).
+  - Updated required game-data size hint from `3.8 GB` to `7.5 GB` across all 5 launcher locales (`EN / DE / FR / IT / ES`) and READMEs.
+  - Added verified iPlay 60 mini Turbo device screenshots under `docs/images/`.
+
 ## 0.1.0 — 2026-12-06
 - **Initial Android arm64 Clean-Room Lazy JIT port (`v0.1.0-lazy`) of Assassin's Creed: Revelations (PC Steam, AppID 201870)**:
   - **Binary & engine support (`ACRSP.exe`, unencrypted PE32 with `.reloc`, + `binkw32.dll` at `0x18000000`)**:

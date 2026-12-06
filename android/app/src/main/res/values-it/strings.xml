@@ -24,7 +24,7 @@
     <string name="btn_quit">"ESCI"</string>
     <string name="btn_cancel">"ANNULLA"</string>
     <string name="btn_back">"INDIETRO"</string>
-    <string name="import_info">"Seleziona la cartella della tua installazione PC di Assassin\'s Creed: Revelations (PC Steam; la cartella con ACRSP.exe e i file DataPC*.forge) o un file ZIP di quella cartella. Vengono copiati solo i file necessari (circa 3,8 GB)."</string>
+    <string name="import_info">"Seleziona la cartella della tua installazione PC di Assassin\'s Creed: Revelations (PC Steam; la cartella con ACRSP.exe e i file DataPC*.forge) o un file ZIP di quella cartella. Vengono copiati solo i file necessari (circa 7,5 GB)."</string>
     <string name="btn_pick_folder">"SCEGLI CARTELLA"</string>
     <string name="btn_pick_zip">"SCEGLI FILE ZIP"</string>
     <string name="setting_line">"%1$s:  %2$s"</string>
