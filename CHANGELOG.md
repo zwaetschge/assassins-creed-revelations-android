@@ -1,10 +1,14 @@
 # Changelog
 
 ## 0.1.1 — 2026-12-06
-- **First real-hardware Android verification on Alldocube iPlay 60 mini Turbo (Snapdragon 6 Gen 1, Adreno 710, Android 14, system Qualcomm Vulkan driver):**
-  - Verified full playable end-to-end flow: localized launcher → Bink intros (`41.5–43.5 fps`, DirectSound 8 → AAudio) → Animus Title Screen (`33.5–37.5 fps`) → Main Menu → Animus White Room → playable 3D **Animus Island** (`19.0–27.6 fps` at `720p High`, `25.7–30.9 fps` steady-state at `720p Low`).
-  - Verified clean-room offline Orbit savegame persistence across cold restarts (`1.sav` / `2.sav` under `user/Saves/40/`), virtual left stick + analog right-screen camera + Pause menu.
-  - Confirmed Adreno 7xx Vulkan driver policy: system Qualcomm driver (`auto`) is smooth and stable; forced Turnip ran at half speed and hung during intro playback.
+- **Real-hardware Android verification on 2 devices (clean-room Lazy JIT APK `v0.1.1-lazy`):**
+  - **Samsung Galaxy Tab S8 Ultra (`SM-X900`, Snapdragon 8 Gen 1, Adreno 730, Android 16, system Qualcomm Vulkan driver):**
+    - 100% artifact-free UI and 3D rendering across Launcher, Bink intros, Animus Title Screen, Main Menu, `ENTER NAME`, White Room, and playable 3D **Animus Island** (confirming the minor Scaleform blur-panel glitch seen on iPlay 60 is specific to older Adreno 710 / Android 14 stock drivers).
+    - Measured **`59.3–61.7 fps`** Title/Menus, **`46.2–49.1 fps`** White Room, and **`40.8–43.5 fps`** steady-state 3D Animus Island at `720p High` (`TM_MAX_FPS=60`), locked **`30.0–30.1 fps`** at default 30-fps cap, with cold-restart Orbit savegame reload verified.
+  - **Alldocube iPlay 60 mini Turbo (Snapdragon 6 Gen 1, Adreno 710, Android 14, system Qualcomm Vulkan driver):**
+    - Verified full playable end-to-end flow: localized launcher → Bink intros (`41.5–43.5 fps`, DirectSound 8 → AAudio) → Animus Title Screen (`33.5–37.5 fps`) → Main Menu → Animus White Room → playable 3D **Animus Island** (`19.0–27.6 fps` at `720p High`, `25.7–30.9 fps` steady-state at `720p Low`).
+    - Verified clean-room offline Orbit savegame persistence across cold restarts (`1.sav` / `2.sav` under `user/Saves/40/`), virtual left stick + analog right-screen camera + Pause menu.
+    - Confirmed Adreno 7xx Vulkan driver policy: system Qualcomm driver (`auto`) is smooth and stable; forced Turnip ran at half speed and hung during intro playback.
 - **Launcher & diagnostics polish:**
   - Fixed remaining `"ACB"` branding strings in `Launcher.java` (`ACR RECOMP` header), `AcbModManagerDialog.java`, and `AcbNexusModsDialog.java`, and switched native Android logcat tag from `ACBRecomp` to `ACRRecomp` (`jni_main.c`, `vk_driver.cpp`).
   - Updated required game-data size hint from `3.8 GB` to `7.5 GB` across all 5 launcher locales (`EN / DE / FR / IT / ES`) and READMEs.

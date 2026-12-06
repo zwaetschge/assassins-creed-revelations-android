@@ -21,22 +21,22 @@ Ubisoft or Valve.
 
 ## Status (v0.1.1-lazy)
 
-- **Device-verified on real Android hardware — Alldocube iPlay 60 mini Turbo (Snapdragon 6 Gen 1, Adreno 710, Android 14, system Qualcomm Vulkan driver):**
-  - **Full playable end-to-end boot verified:** localized launcher (`ACR RECOMP`), Bink intros (`ubi_logo.bik`, `warning_disclaimer.bik`, `enddemo.bik`, `Previously_On.bik` at **`41.5–43.5 fps`** with DirectSound 8 → AAudio playback), Animus Title Screen (`PRESS ENTER` at **`33.5–37.5 fps`**), Main Menu (`STORY MODE`), Animus White Room (`DataPC_WhiteRoom.forge`), and real-time 3D **Animus Island** (`DataPC_ACFE_PenroseIsland.forge`) with Desmond Miles, shadows, water reflections, and fog.
-  - **Measured performance on iPlay 60 mini Turbo (`1152×720`, Adreno 710 system Vulkan driver):**
-    - `720p High`: **`19.0–27.6 fps`** on Animus Island (up to `31.0 fps` on load), **`33.5–37.5 fps`** Title/Menus, **`41.5–43.5 fps`** Bink cutscenes.
-    - `720p Low`: **`25.7–30.9 fps`** steady-state on Animus Island, **`35.5–37.1 fps`** Title Screen.
-  - **Offline Orbit savegame persistence verified live:** `SavegameWriter::Write` saved `1.sav` (`1,285 B`) and `2.sav` (`20,789 B`) under `<user_dir>/Saves/40/`; after cold app restart, `SavegameReader::Read` reloaded `Desmond · ANIMUS ISLAND` cleanly.
-  - **Touch controls & Pause menu verified live:** virtual left stick (`W/A/S/D`), right-screen analog camera drag (`nativeMouseRel`), `CONFIRM` (`ENTER`), and `PAUSE` (`ESC`, full pause menu blur).
-  - **Vulkan driver check on Adreno 710:** system Qualcomm driver (`auto`) is smooth and stable; forcing Mesa Turnip (`AC_VK_DRIVER=turnip`) ran at half speed and hung during intro video — confirming `auto` (Turnip on Adreno 6xx only, system driver on Adreno 7xx/8xx and Mali).
-  - **Known minor visual issue (Adreno 710 stock driver):** small tiled/swizzled rectangles can appear behind semi-transparent Scaleform/Animus UI blur panels on Title/Menu/HUD notifications; 3D gameplay and the Pause menu render cleanly.
+- **Device-verified on real Android hardware (2 devices, clean-room Lazy JIT APK `v0.1.1-lazy`):**
+  - **Samsung Galaxy Tab S8 Ultra (`SM-X900`, Snapdragon 8 Gen 1, Adreno 730, Android 16, `2960×1848`, system Qualcomm Vulkan driver):**
+    - **100% artifact-free rendering** across Launcher (`ACR RECOMP`), Bink intros (`30.0 fps` at default 30-fps cap, `5` DirectSound → AAudio channels), Animus Title Screen (`PRESS ENTER`), Main Menu (`STORY MODE`), `ENTER NAME` dialog, Animus White Room, and 3D **Animus Island** (`DataPC_ACFE_PenroseIsland.forge`).
+    - **Measured performance (`1154×720`, High graphics, `TM_MAX_FPS=60`):** **`59.3–61.7 fps`** Title/Menus, **`46.2–49.1 fps`** Animus White Room, **`40.8–43.5 fps`** steady-state playable 3D Animus Island (`Present 1.2–1.4 ms`), locked **`30.0–30.1 fps`** at default 30-fps cap.
+    - **Offline Orbit savegame persistence verified live:** `SavegameWriter::Write` saved `1.sav` (`1,285 B`) and `2.sav` (`20,796 B`) under `<user_dir>/Saves/40/`; after cold app restart, `SavegameReader::Read` reloaded straight back onto Animus Island in ~14 s.
+  - **Alldocube iPlay 60 mini Turbo (Snapdragon 6 Gen 1, Adreno 710, Android 14, `1920×1200`, system Qualcomm Vulkan driver):**
+    - **Full playable end-to-end boot verified:** Launcher, Bink intros (`41.5–43.5 fps` with AAudio), Animus Title Screen (`33.5–37.5 fps`), Main Menu, Animus White Room, and 3D **Animus Island** (`19.0–27.6 fps` at `720p High`, **`25.7–30.9 fps`** steady-state at `720p Low`), plus Orbit savegame reload across cold restarts, virtual left stick, right-screen analog camera, and Pause menu.
+    - **Vulkan driver check on Adreno 710:** system Qualcomm driver (`auto`) is smooth and stable; forcing Mesa Turnip (`AC_VK_DRIVER=turnip`) ran at half speed and hung during intro video — confirming `auto` (Turnip on Adreno 6xx only, system driver on Adreno 7xx/8xx and Mali).
+    - **Known minor visual issue (older Adreno 710 / Android 14 stock driver only):** small tiled/swizzled rectangles can appear behind semi-transparent Scaleform/Animus UI blur panels on Title/Menu/HUD notifications (3D gameplay and Pause menu are clean; **not present** on Galaxy Tab S8 Ultra / Adreno 730 / Android 16).
 - **Host & ARM64 cross-codegen verification:**
   - `ACRSP.exe` (`322/322` imports) + `binkw32.dll` (`77/77` exports), **`171,754 / 171,754`** functions lowered to `aarch64-linux-android` with **`0` errors** (`75.84 MiB` ARM64 code).
   - Clean-room APK verified: `0` lifted symbols (`llvm-nm`), 16 KiB ELF alignment (`0x4000`), APK v2 signature (`apksigner`).
 
-| Launcher (`iPlay 60 mini Turbo`) | Animus Island 3D (`720p High`) | Animus Island 3D (`720p Low`) | Pause Menu |
+| Title Screen (`Tab S8 Ultra`, `60 fps`) | Main Menu (`Tab S8 Ultra`) | Animus Island 3D (`Tab S8 Ultra`, `720p High`, `41–44 fps`) | Animus Island 3D (`iPlay 60`, `720p Low`, `26–31 fps`) |
 | --- | --- | --- | --- |
-| ![Launcher](docs/images/launcher-iplay60.jpg) | ![Animus Island 720p High](docs/images/animus-island-iplay60.jpg) | ![Animus Island 720p Low](docs/images/animus-island-low-iplay60.jpg) | ![Pause Menu](docs/images/pause-menu-iplay60.jpg) |
+| ![Title Screen](docs/images/title-tabs8.jpg) | ![Main Menu](docs/images/menu-tabs8.jpg) | ![Animus Island Tab S8 Ultra](docs/images/animus-island-tabs8.jpg) | ![Animus Island iPlay 60](docs/images/animus-island-low-iplay60.jpg) |
 
 ## Quick Start (Lazy JIT APK — No PC Build Needed)
 
