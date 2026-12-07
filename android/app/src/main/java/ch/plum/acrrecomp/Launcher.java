@@ -74,11 +74,15 @@ final class Launcher {
         TextView t2 = text("RECOMP", 54, ACCENT, true);
         t2.setTypeface(Typeface.create(Typeface.DEFAULT_BOLD, Typeface.BOLD_ITALIC));
         t2.setPadding(0, dp(-14), 0, 0);
-        subView = text(S.t(MainActivity.nativeIsLazyJit() ? R.string.app_subtitle_lazy : R.string.app_subtitle), 16, DIM, false);
+        boolean hasAot = MainActivity.hasBundledAot(a);
+        int subRes = hasAot ? R.string.app_subtitle_aot
+                : (MainActivity.nativeIsLazyJit() ? R.string.app_subtitle_lazy : R.string.app_subtitle);
+        subView = text(S.t(subRes), 16, DIM, false);
         subView.setPadding(dp(2), dp(10), 0, 0);
         String ver = "";
         try { ver = a.getPackageManager().getPackageInfo(a.getPackageName(), 0).versionName; } catch (Exception ignored) { }
-        versionName = MainActivity.nativeIsLazyJit() ? ver + " · Lazy JIT" : ver;
+        versionName = hasAot ? ver + " · ARM64 AOT + Lazy JIT"
+                : (MainActivity.nativeIsLazyJit() ? ver + " · Lazy JIT" : ver);
         verView = text(S.f(R.string.version, versionName), 13, Color.argb(160, 150, 160, 178), false);
         verView.setPadding(dp(2), dp(4), 0, 0);
         left.addView(t1); left.addView(t2); left.addView(subView); left.addView(verView);
@@ -132,7 +136,9 @@ final class Launcher {
 
     /** Re-reads localized texts after the user changes the language in Settings. */
     void refreshTexts() {
-        subView.setText(S.t(MainActivity.nativeIsLazyJit() ? R.string.app_subtitle_lazy : R.string.app_subtitle));
+        int subRes = MainActivity.hasBundledAot(a) ? R.string.app_subtitle_aot
+                : (MainActivity.nativeIsLazyJit() ? R.string.app_subtitle_lazy : R.string.app_subtitle);
+        subView.setText(S.t(subRes));
         verView.setText(S.f(R.string.version, versionName));
         if (!importing) {
             statusTitle.setText(S.t(ready ? R.string.status_ready : R.string.status_none));

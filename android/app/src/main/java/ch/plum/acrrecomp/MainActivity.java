@@ -647,6 +647,50 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback {
         }
     }
 
+    private static final String TAG_AOT = "ACRRecomp";
+    static boolean hasBundledAot(android.content.Context ctx) {
+        try {
+            String[] list = ctx.getAssets().list("aot");
+            if (list != null) {
+                for (String f : list) {
+                    if (f != null && f.endsWith(".bin")) return true;
+                }
+            }
+        } catch (Throwable ignored) { }
+        return false;
+    }
+
+    static void seedBundledAotCache(android.content.Context ctx, File cacheDir) {
+        if (ctx == null || cacheDir == null) return;
+        try {
+            String[] list = ctx.getAssets().list("aot");
+            if (list == null || list.length == 0) return;
+            if (!cacheDir.exists()) cacheDir.mkdirs();
+            byte[] buf = new byte[262144];
+            for (String name : list) {
+                if (name == null || !name.endsWith(".bin")) continue;
+                File out = new File(cacheDir, name);
+                long assetLen = -1;
+                try (android.content.res.AssetFileDescriptor afd = ctx.getAssets().openFd("aot/" + name)) {
+                    assetLen = afd.getLength();
+                } catch (Throwable ignored) { }
+                if (out.exists() && assetLen > 0 && out.length() >= assetLen) continue;
+                File tmp = new File(cacheDir, name + ".tmp");
+                try (InputStream is = ctx.getAssets().open("aot/" + name);
+                     FileOutputStream fos = new FileOutputStream(tmp)) {
+                    int n;
+                    while ((n = is.read(buf)) > 0) fos.write(buf, 0, n);
+                }
+                if (out.exists()) out.delete();
+                if (tmp.renameTo(out)) {
+                    Log.i(TAG_AOT, "Seeded bundled ARM64 AOT bundle: " + out.getName() + " (" + (out.length() >> 20) + " MiB)");
+                }
+            }
+        } catch (Throwable t) {
+            Log.w(TAG_AOT, "seedBundledAotCache failed: " + t);
+        }
+    }
+
     void startGame() {
         if (started || !gameReady() || importer != null) return;
         if (!surfaceReady) { startPending = true; return; }
@@ -687,6 +731,7 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback {
         File user = userDir();
         File temp = new File(getCacheDir(), "temp");
         user.mkdirs(); temp.mkdirs();
+        seedBundledAotCache(this, new File(user, "jit-cache"));
         status.setText("Starting ACRSP.exe ...");
         // Report the controllers as connected from the start (handhelds have one built in):
         // the engine only looks for newly connected XInput pads now and then, so a
@@ -737,7 +782,7 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback {
         StringBuilder sb = new StringBuilder();
         sb.append("=== Assassin's Creed: Revelations Android Diagnostic Header ===\n");
         sb.append("App: v").append(ver).append(" (code ").append(vc)
-          .append(nativeIsLazyJit() ? ", Lazy JIT acjit-v5" : ", AOT").append(")\n");
+          .append(hasBundledAot(this) ? ", ARM64 AOT + Lazy JIT acjit-v5" : (nativeIsLazyJit() ? ", Lazy JIT acjit-v5" : ", AOT")).append(")\n");
         sb.append("Device: ").append(android.os.Build.MANUFACTURER).append(' ').append(android.os.Build.MODEL)
           .append(" (Android ").append(android.os.Build.VERSION.RELEASE)
           .append(" / API ").append(android.os.Build.VERSION.SDK_INT).append(")\n");

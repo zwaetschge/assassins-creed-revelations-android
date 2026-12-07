@@ -9,6 +9,10 @@ description = "Clean-room on-device x86-32 to ARM64/x86-64 Lazy JIT backend (ice
 name = "acjit"
 crate-type = ["staticlib", "rlib"]
 
+[[bin]]
+name = "aot_compile"
+path = "src/bin/aot_compile.rs"
+
 [dependencies]
 iced-x86 = { version = "1.22", default-features = false, features = ["std", "decoder", "encoder", "instr_info", "intel"] }
 cranelift-codegen = { version = "0.138", default-features = false, features = ["std", "host-arch", "arm64", "x86", "unwind"] }

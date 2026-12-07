@@ -21,6 +21,9 @@ android {
             keepDebugSymbols += "**/libvulkan_turnip.so"
         }
     }
+    androidResources {
+        noCompress += "bin"
+    }
     buildTypes {
         getByName("debug") { isDebuggable = true }
     }

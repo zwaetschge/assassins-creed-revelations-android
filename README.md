@@ -8,6 +8,11 @@ The PC version of **Assassin's Creed: Revelations** (Steam, AppID 201870) as a n
   for Adreno 6xx GPUs. Import your legally owned **PC Steam Assassin's Creed: Revelations** folder
   or ZIP in the launcher; an on-device Rust `iced-x86` + Cranelift ARM64 JIT (`acjit-v5`) compiles
   encountered x86 functions from `ACRSP.exe` and `binkw32.dll` into a persistent ASLR-safe cache.
+- **Self-Build ARM64 AOT Edition (`--aot`, with automatic Lazy-JIT fallback):** Reproducible
+  single-command Docker build on Linux, macOS, or Windows/WSL2 that precompiles `ACRSP.exe` and
+  `binkw32.dll` from your own PC copy into an ASLR-safe relocatable ARM64 AOT bundle inside your
+  personal APK for zero first-launch JIT warmup (unharvested targets and `.CT` mod caves fall back
+  seamlessly to the embedded Lazy JIT). **Never redistribute AOT APKs compiled from your game copy.**
 
 A custom Win32 runtime replaces kernel32/user32/advapi32/shell32/Winsock/DirectInput/XInput/DirectSound,
 clean-room offline clients replace Ubisoft Uplay (`upc_r1_loader.dll`) and Orbit
@@ -83,11 +88,31 @@ Manager** (`.CT` / `.forge` / Nexus Mods).
   - `ACRSP.exe`: `b023538656cfac9add28979b3f1065f089aafc045f8ff02b999100ef1b8d93b8`
   - `binkw32.dll`: `845f1ea36a75122fb8e10e508418893c091e2a632a4063d9ad22fc4628e12bf0`
 
-## Building from source
+## Building from source (Docker — Linux, macOS & Windows/WSL2)
+
+### Option A: Clean-Room Lazy JIT APK (Zero PC Game Files Needed)
 
 ```sh
 ./build.sh --lazy
 ```
 
-Produces `out/AssassinsCreedRevelations-Android-0.1.3-lazy.apk` and `out/SHA256SUMS.txt` without
-needing any game files on the build machine.
+Produces `out/AssassinsCreedRevelations-Android-<version>-lazy.apk` (~4 MB, `0` lifted symbols,
+16-KiB aligned, v2+v3 signed) and `out/SHA256SUMS.txt` without needing any game files on the build
+machine.
+
+### Option B: Self-Build ARM64 AOT APK (With Automatic Lazy-JIT Fallback)
+
+Precompiles `ACRSP.exe` + `binkw32.dll` from your own PC Steam copy (folder, ZIP archive, or
+`ACRSP.exe`) into an ASLR-safe relocatable ARM64 AOT code bundle embedded in your personal APK
+(seeded automatically into `jit-cache/` on first launch; any unharvested functions or `.CT` mods
+fall back seamlessly to the embedded `acjit-v5` Lazy JIT). Do **not** share or redistribute AOT APKs:
+
+```sh
+./build.sh --aot "/path/to/Assassin's Creed Revelations"
+# Shorthand (folder, ZIP, or ACRSP.exe):
+./build.sh "/path/to/Assassin's Creed Revelations"
+```
+
+Produces `out/AssassinsCreedRevelations-Android-<version>-aot.apk` (16-KiB aligned, v2+v3 signed)
+and `out/SHA256SUMS.txt`. Temporary `assets/aot/` files are removed automatically when the build
+exits so the checkout remains 100% clean-room (`python3 tools/audit_clean_tree.py`).

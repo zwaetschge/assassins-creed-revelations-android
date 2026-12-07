@@ -426,3 +426,25 @@ pub unsafe extern "C" fn ac_jit_clear_cache(cache_dir: *const c_char) -> i32 {
     };
     DiskCache::clear_dir(dir) as i32
 }
+
+#[cfg(test)]
+mod host_test_stubs {
+    #[no_mangle]
+    pub extern "C" fn ac_jit_try_host(_va: u32, _expected_ret: u32, _next_va: *mut u32) -> i32 {
+        0
+    }
+    #[no_mangle]
+    pub extern "C" fn ac_jit_is_eh_va(_va: u32) -> i32 {
+        0
+    }
+    #[no_mangle]
+    pub extern "C" fn ac_jit_fatal_unresolved(va: u32, from: u32) -> ! {
+        panic!("unresolved guest VA 0x{va:08x} from 0x{from:08x}");
+    }
+    #[no_mangle]
+    pub extern "C" fn ac_jit_fatal_unimpl(pc: u32, _msg: *const core::ffi::c_char) -> ! {
+        panic!("unimplemented x86 instruction at 0x{pc:08x}");
+    }
+    #[no_mangle]
+    pub extern "C" fn tm_machine_yield() {}
+}

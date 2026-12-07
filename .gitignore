@@ -19,6 +19,7 @@ android/app/build/
 android/.gradle/
 android/local.properties
 android/app/src/main/jniLibs/
+android/app/src/main/assets/aot/
 jit/target/
 # host run artifacts (tools/hostgo.sh removes them too)
 achost_d3d9.log

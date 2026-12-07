@@ -2,6 +2,7 @@
 <resources>
     <string name="app_subtitle">"Assassin\'s Creed: Revelations (PC) · Android · statische Rekompilierung"</string>
     <string name="app_subtitle_lazy">"Assassin\'s Creed: Revelations (PC) · Android · Lazy JIT"</string>
+    <string name="app_subtitle_aot">"Assassin\'s Creed: Revelations (PC) · Android · ARM64 AOT + Lazy JIT"</string>
     <string name="btn_clear_jit">"JIT-CACHE LEEREN"</string>
     <string name="btn_clear_jit_size">"JIT-CACHE LEEREN (%1$s)"</string>
     <string name="btn_copy_log">"PROTOKOLL KOPIEREN (100 ZEILEN)"</string>
