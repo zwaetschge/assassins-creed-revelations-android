@@ -9,8 +9,8 @@ android {
         applicationId = "ch.plum.acrrecomp"
         minSdk = 29
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.1.3"
+        versionCode = 5
+        versionName = "0.1.4"
         ndk { abiFilters += "arm64-v8a" }
     }
     // libacrrecomp.so (runtime + lifted game code) is prebuilt locally with the

@@ -66,6 +66,7 @@ static void fatal_hold(const char *why) {
 }
 
 extern const char *acGetVulkanDriverSummary(void);
+extern const char *acGetDetectedGpu(void);
 extern void dxvkAndroidSetRenderSize(uint32_t width, uint32_t height);
 void tm_user32_set_screen(int w, int h);
 void tm_user32_set_fill(int on);
@@ -204,7 +205,18 @@ static void *boot(void *arg) {
     tm_path_set_roots(g_paths[1], g_paths[2], g_paths[3]);
     char lp[1100]; snprintf(lp, sizeof lp, "%s/acrrecomp.log", g_paths[2]);
     g_logfile = fopen(lp, "w");
+    TM_INFO("GPU: %s", acGetDetectedGpu());
     TM_INFO("%s", acGetVulkanDriverSummary());
+    {
+        char dp[1100]; snprintf(dp, sizeof dp, "%s/last_diag.txt", g_paths[2]);
+        FILE *df = fopen(dp, "w");
+        if (df) {
+            fprintf(df, "GPU: %s\n%s\nRender: %dx%d (surface %dx%d)\n",
+                    acGetDetectedGpu(), acGetVulkanDriverSummary(),
+                    g_render_w, g_render_h, g_surf_w, g_surf_h);
+            fclose(df);
+        }
+    }
     {
         const char *res = getenv("AC_RESOLUTION");
         const char *gfx = getenv("AC_GRAPHICS");

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.4 — 2026-12-07
+- **Custom Vulkan Driver Support (`VulkanDriverManager.java`, `Launcher.java`, `MainActivity.java`, `vk_driver.cpp`)**:
+  - Added Android SAF import in **Settings** (`IMPORT VULKAN DRIVER (.ZIP / .SO)`) supporting standard Adrenotools `.zip` packages (`meta.json` with `name` + `libraryName` and `.so`) as well as raw ARM64 ELF `.so` files, extracted into app-private `filesDir/drivers/<id>/`.
+  - Extended Vulkan driver selector to cycle `Auto | Bundled Turnip | System | Custom (<DriverName>)`, with one-tap removal (`REMOVE CUSTOM DRIVER`) resetting cleanly to `Auto`.
+  - Native loader loads custom drivers via `libadrenotools` (`ADRENOTOOLS_DRIVER_CUSTOM`, with `dlopen` secondary fallback) and falls back cleanly to System Vulkan on load/adapter failure without crashing.
+- **Diagnostics, Localization & 16-KiB Packaging (`jni_main.c`, `strings.xml`, `CMakeLists.txt`, `build_lazy_all.sh`)**:
+  - Upgraded **Copy Log** to prepend a 6-line diagnostic header (APK/JIT version, device/Android, resolution/graphics/FPS settings, active GPU + Vulkan driver name/path from `last_diag.txt`, GameDir) and filter repetitive teardown spam (`DeleteCriticalSection`/`VirtualFree`).
+  - Localized all new driver UI & error strings across all 5 languages (`EN / DE / FR / IT / ES`).
+  - Enforced 16-KiB ELF `PT_LOAD` alignment across all native libraries (including `libadrenotools` hooks) plus `zipalign -f -P 16 4` and v2+v3 signing (`--v4-signing-enabled false`).
+
 ## 0.1.3 — 2026-12-06
 - **Fixed broken controls on launch (`runtime/src/dinput8.c`, `k32_file.c`, `input.c`):**
   - Root cause: `dinput8.c` enumerated a synthetic DirectInput gamepad (`"Controller (XBOX 360 For Windows)"`, VID `045E` / PID `028E`), which has no matching profile in Revelations' `DefaultBindings.map` — causing `ACRSP.exe` to auto-select it with empty button bindings and ignore Keyboard+Mouse (blocking left-stick walking, right-screen camera drag, and all action buttons).
